@@ -30,3 +30,7 @@ __pycache__/
 
 # OS files
 .DS_Store
+
+# Generated artifacts
+output/
+my_graph.png
