@@ -6,15 +6,11 @@ python-dotenv
 streamlit
 uvicorn
 pydantic
+pyyaml
 httpx
 requests
-langchain_google_community
-langchain_tavily
-langchain_groq
-langchain_openai
-langgraph
 langchain-google-community[places]
-
-
-
--e .
+langchain-tavily
+langchain-groq
+langchain-openai
+langgraph
