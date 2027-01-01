@@ -14,16 +14,20 @@ def _ensure_tavily_api_key() -> None:
 class GooglePlaceSearchTool:
     def __init__(self, api_key: str):
         self.api_key = api_key
-        if api_key:
-            self.places_wrapper = GooglePlacesAPIWrapper(gplaces_api_key=api_key)
-            self.places_tool = GooglePlacesTool(api_wrapper=self.places_wrapper)
-        else:
-            self.places_wrapper = None
-            self.places_tool = None
+        self.places_wrapper = None
+        self.places_tool = None
+        self.init_error = None
+        if api_key and not api_key.startswith("your-"):
+            try:
+                self.places_wrapper = GooglePlacesAPIWrapper(gplaces_api_key=api_key)
+                self.places_tool = GooglePlacesTool(api_wrapper=self.places_wrapper)
+            except Exception as e:
+                self.init_error = e
 
     def _run_search(self, query: str) -> str:
         if not self.places_tool:
-            raise ValueError("GPLACES_API_KEY is not set in the environment.")
+            reason = self.init_error or "GPLACES_API_KEY is missing or invalid."
+            raise ValueError(f"Google Places unavailable: {reason}")
         return self.places_tool.run(query)
 
     def google_search_attractions(self, place: str):
